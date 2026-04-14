@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Task Board</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero">
+      <p class="eyebrow">Daily Workflow</p>
+      <h1>Plan tasks, finish them, and keep the day moving.</h1>
+      <p class="hero-copy">
+        Add tasks to your list, keep an eye on what is pending, and move completed work
+        into a separate section with timestamps for every step.
+      </p>
+    </section>
+
+    <section class="panel composer-panel">
+      <div>
+        <h2>Add a Task</h2>
+        <p>Create a new daily task and it will appear immediately in Pending Tasks.</p>
+      </div>
+
+      <form id="task-form" class="task-form">
+        <label class="sr-only" for="task-input">Task name</label>
+        <input
+          id="task-input"
+          name="task"
+          type="text"
+          maxlength="120"
+          placeholder="Example: Submit internship progress report"
+          required
+        >
+        <button type="submit">Add Task</button>
+      </form>
+    </section>
+
+    <section class="stats-grid" aria-label="Task summary">
+      <article class="stat-card">
+        <span class="stat-label">Total Tasks</span>
+        <strong id="total-count">0</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Pending</span>
+        <strong id="pending-count">0</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Completed</span>
+        <strong id="completed-count">0</strong>
+      </article>
+    </section>
+
+    <section class="board">
+      <article class="panel list-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Pending Tasks</h2>
+            <p>Tasks that still need your attention.</p>
+          </div>
+          <span id="pending-badge" class="badge">0 items</span>
+        </div>
+        <ul id="pending-list" class="task-list" aria-live="polite"></ul>
+        <p id="pending-empty" class="empty-state">No pending tasks right now.</p>
+      </article>
+
+      <article class="panel list-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Completed Tasks</h2>
+            <p>Finished tasks are tracked here with completion time.</p>
+          </div>
+          <span id="completed-badge" class="badge">0 items</span>
+        </div>
+        <ul id="completed-list" class="task-list" aria-live="polite"></ul>
+        <p id="completed-empty" class="empty-state">Complete a task to see it here.</p>
+      </article>
+    </section>
+  </main>
+
+  <template id="task-template">
+    <li class="task-card">
+      <div class="task-main">
+        <div class="task-title-row">
+          <span class="task-status-dot" aria-hidden="true"></span>
+          <h3 class="task-title"></h3>
+        </div>
+        <div class="task-meta"></div>
+      </div>
+      <div class="task-actions">
+        <button class="action-btn complete-btn" type="button"></button>
+        <button class="action-btn edit-btn" type="button">Edit</button>
+        <button class="action-btn delete-btn" type="button">Delete</button>
+      </div>
+    </li>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
